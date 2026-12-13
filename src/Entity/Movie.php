@@ -27,6 +27,24 @@ class Movie
     private ?Category $category = null;
 
     /**
+     * @var User|null Le propiétaire du film 
+     */
+    #[ORM\ManyToOne]
+    private ?User $owner = null;
+
+    public function getOwner(): ?User
+    {
+        return $this->owner;
+    }
+
+    public function setOwner(?User $owner): static
+    {
+        $this->owner = $owner;
+
+        return $this;
+    }
+
+    /**
      * @var Collection<int, Actor>
      */
     #[ORM\ManyToMany(targetEntity: Actor::class, inversedBy: 'movies')]

@@ -1,9 +1,17 @@
 <!DOCTYPE html>
+<!--
+	Astral by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+
 <html>
     <head>
         <meta charset="UTF-8">
         <title>{% block title %}Welcome!{% endblock %}</title>
         <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
+        <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+         <noscript><link rel="stylesheet" href="{{ asset('css/noscript.css') }}"></noscript> 
         {% block stylesheets %}
         {% endblock %}
 
@@ -18,29 +26,30 @@
         <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
         {% endif %}
     </head>
-    <body class="is-preload">
-        <!-- Wrapper-->
+    <body class="is-preload" data-turbo="false">
+            <!-- Wrapper-->
 			<div id="wrapper">
                  
 
-				<!-- Nav -->
-					{{include ('_menu.html.twig') }}
+				    <!-- Nav -->
+					{{ include ('_menu.html.twig') }}
 
-				<!-- Main -->
+				    <!-- Main -->
 					<div id="main">
 
                         {% block body %}{% endblock %}
 
 					</div>
 
-				<!-- Footer -->
-					{{include ('_footer.html.twig') }}
+				    <!-- Footer -->
+					{{ include ('_footer.html.twig') }}
 			</div>
 
        
-        <!-- Scripts -->
+            <!-- Scripts -->
 			<script src="{{ asset('/js/jquery.min.js') }}"></script>
 			<script src="{{ asset('/js/browser.min.js') }}"></script>
 			<script src="{{ asset('/js/breakpoints.min.js') }}"></script>
+			
     </body>
 </html>

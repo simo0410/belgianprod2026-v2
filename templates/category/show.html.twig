@@ -3,57 +3,70 @@
 {% block title %}Fiche de catégorie{% endblock %}
 
 {% block stylesheets %}
-<style>
-h1 { color:purple; }
-</style>
-{% endblock %}
+    <style>
+        h1 {
+            color: purple;
+        }
+    </style>
+{% endblock %} 
 
 {% block body %}
-<div class="example-wrapper">
-    <h1>Fiche de catégorie</h1>
+    <article class="panel">
+        <header>
+            <h2>Fiche de catégorie</h2>
+        </header>
 
-    <p>{{ category.name|title }}</p>
+        <p>{{ category.name|title }}</p>
 
-    <table>
-        <caption>Films de la catégorie <em>{{ category.name }}</em></caption>
-        <thead>
-            <tr>
-                <th>Id</th>
-                <th>Titre</th>
-                <th>Description</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for movie in category.movies %}
-            <tr>
-                <td>{{ movie.id }}</td>
-                <td><a href="{{ path('app_movie_show', { 'id': movie.id }) }}">{{ movie.title }}</a></td>
-                <td>{{ movie.description|slice(0,12) }}</td>
-            </tr>
-        {% endfor %}
-        </tbody>
-        <tfoot>
-            <tr>
-                <td colspan="3">Total : {{ category.movies|length }} films</td>
-            </tr>
-        </tfoot>
-    </table>
+        <div class="table-wrapper">
+            <table>
+                <caption>Films de la catégorie <em>{{ category.name }}</em></caption>
+                <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>Titre</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for movie in category.movies %}
+                        <tr>
+                            <td>{{ movie.id }}</td>
+                            <td><a href="{{ path('app_movie_show', { 'id': movie.id }) }}">{{ movie.title }}</a></td>
+                            <td>{{ movie.description|slice(0, 12) }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="3">Total : {{ category.movies|length }} films</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
 
-    <form action="{{ path('app_category_edit',{'id': category.id }) }}" method="post">
-        <input type="hidden" name="_method" value="PUT">
+        {% if is_granted('ROLE_USER') %}
+            
+            <form action="{{ path('app_category_edit', { 'id': category.id }) }}" method="post">
+                <input type="hidden" name="_method" value="PUT">
 
-        <button>Modifier</button>
-    </form>
+                <button>Modifier</button>
+            </form>
 
-    <form action="{{ path('app_category_delete',{'id': category.id }) }}" 
-        method="post"
-        onsubmit="return confirm('Etes-vous sûr de vouloir supprimer ?')">
+            <form
+                action="{{ path('app_category_delete', { 'id': category.id }) }}"
+                method="post"
+                onsubmit="return confirm('Etes-vous sûr de vouloir supprimer ?')"
+            >
 
-        <input type="hidden" name="_method" value="DELETE">
+                <input type="hidden" name="_method" value="DELETE">
 
-        <button>Supprimer</button>
-    </form>
+                <button>Supprimer</button>
+            </form>
+            
+        {% endif %}
 
-    <p><a href="{{ path('app_category') }}">Retour à la liste</a></p>
-</div>
+        <p><a href="{{ path('app_category') }}">Retour à la liste</a></p>
+        
+    </article>
 {% endblock %}

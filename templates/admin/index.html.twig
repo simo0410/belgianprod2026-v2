@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Administration{% endblock %}
+
+{% block body %}
+    <article class="panel">
+        <header>
+            <h2>Administration</h2>
+        </header>
+
+        <ul>
+            <li><a href="{{ path('app_movie_index') }}">Gérer les films</a></li>
+            <li><a href="{{ path('app_actor_index') }}">Gérer les acteurs</a></li>
+            <li><a href="{{ path('app_movie_index') }}">Gérer les catégories</a></li>
+            <li><a href="{{ path('app_logout') }}">Se déconnecter</a></li>
+        </ul>
+
+    </article>
+{% endblock %}

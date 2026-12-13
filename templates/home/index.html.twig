@@ -1,6 +1,11 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello HomeController!
+{% block title %}BelgianProd{% endblock %}
+
+{% block stylesheets %}
+<style>
+    .account-links { color: red; font-size: 0.85em; }
+</style>
 {% endblock %}
 
 {% block body %}
@@ -9,56 +14,60 @@
 						<!-- Me -->
                         <article id="home" class="panel intro">
                             <header>
-                                <h1>Jane Doe</h1>
-                                <p>Senior Astral Projectionist</p>
+                                
+                                <h1>Belgian Prod</h1>
+                                <p>Films et acteurs</p>
+                                {% if app.user %}
+                                    <p class="account-links">
+                                        {% if is_granted('ROLE_ADMIN') %}
+                                            <a href="{{ path('app_admin') }}">Administration</a>
+                                        {% endif %}
+                                        <a href="{{ path('app_logout') }}">Se déconnecter</a>    
+                                    </p>
+                                {% endif %}
+                                
                             </header>
-                            <a href="#work" class="jumplink pic">
-                                <span class="arrow icon solid fa-chevron-right"><span>See my work</span></span>
-                                <img src="images/me.jpg" alt="" />
+                            <a href="#movies" class="jumplink pic">
+                                <span class="arrow icon solid fa-chevron-right"><span>Voir nos films</span></span>
+                                <img src="{{ asset('images/me.jpg') }}" alt="" />
                             </a>
                         </article>
 
-						<!-- Work -->
+						<!-- Films -->
                         <article id="movies" class="panel">
                             <header>
-                                <h2>Films</h2>
+                                <h2>Nos films</h2>
                             </header>
                             <p>
-                                Phasellus enim sapien, blandit ullamcorper elementum eu, condimentum eu elit.
-                                                                                Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia
-                                                                                luctus elit eget interdum.
+                                Découvrez notre catalogue de films
                             </p>
                             <section>
                                 <div class="row">
                                     {% for movie in movies %}
                                         <div class="col-4 col-6-medium col-12-small">
-                                            <a href="#" class="image fit"><img src="{{asset('/images/movies/' ~ movie.poster) }}" alt=""></a>
+                                            <a href="{{ path('app_movie_show', {'id': movie.id }) }}" class="image fit"><img src="{{ asset('/images/movies/' ~ movie.poster) }}" alt="{{ movie.title }}"></a>
                                         </div>
-
-
                                     {% endfor %}
-
                                 </div>
                             </section>
                         </article>
 
-                        <!-- Actor -->
+                        <!-- Acteurs & actrices -->
                         <article id="actors" class="panel">
                             <header>
-                                <h2>Acteurs</h2>
+                                <h2>Nos Acteurs et actrices</h2>
                             </header>
                             <p>
-                                Phasellus enim sapien, blandit ullamcorper elementum eu, condimentum eu elit.
-                                                                                Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia
-                                                                                luctus elit eget interdum.
+                               Découvrez nos talents.
                             </p>
                             <section>
                                 <div class="row">
                                     {% for actor in actors %}
                                         <div class="col-4 col-6-medium col-12-small">
-                                            <a href="#" class="image fit"><img src="{{asset('/images/actors/' ~ actor.picture) }}" alt=""></a>
-                                        </div</div>
+                                            <a href="{{ path('app_actor_show', {'id': actor.id}) }}" class="image fit"><img src="{{ asset('/images/actors/' ~ actor.picture) }}" alt="{{ actor.firstname}} {{ actor.lastname }}"></a>
+                                        </div>
                                     {% endfor %}
+                                </div>    
                             </section>
                         </article>
 

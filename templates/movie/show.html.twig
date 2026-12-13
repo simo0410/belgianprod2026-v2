@@ -11,6 +11,8 @@
                 <td rowspan="5">
                     <img src="{{ asset('/images/movies/' ~ movie.poster) }}" alt="movie.title" width="150">
                 </td>
+            </tr>
+            <tr>
                 <th>Id</th>
                 <td>{{ movie.id }}</td>
             </tr>
@@ -26,9 +28,9 @@
                 <th>Actors</th>
                 <td>
                     <ul>
-                    {% for actor in movie.actors %}
-                        <li><a href="{{ path('app_actor_show', { 'id' : actor.id }) }}">{{ actor }}</a></li>
-                    {% endfor %}
+                        {% for actor in movie.actors %}
+                            <li><a href="{{ path('app_actor_show', { 'id': actor.id }) }}">{{ actor }}</a></li>
+                        {% endfor %}
                     </ul>
 
                     <p>{{ movie.actors|join(', ', ' et ') }}</p>
@@ -36,14 +38,16 @@
             </tr>
             <tr>
                 <th>Category</th>
-                <td><a href="{{ path('app_category_show', {'id': movie.category.id }) }}">{{ movie.category }}</a></td>
+                <td><a href="{{ path('app_category_show', { 'id': movie.category.id }) }}">{{ movie.category }}</a></td>
             </tr>
         </tbody>
     </table>
 
     <a href="{{ path('app_movie_index') }}">back to list</a>
 
-    <a href="{{ path('app_movie_edit', {'id': movie.id}) }}">edit</a>
+    {% if is_granted('ROLE_USER') %}
+        <a href="{{ path('app_movie_edit', {'id': movie.id}) }}">edit</a>
 
-    {{ include('movie/_delete_form.html.twig') }}
+        {{ include('movie/_delete_form.html.twig') }}
+    {% endif %}
 {% endblock %}

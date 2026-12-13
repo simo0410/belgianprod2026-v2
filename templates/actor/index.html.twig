@@ -21,25 +21,28 @@
             </tr>
         </thead>
         <tbody>
-        {% for actor in actors %}
-            <tr>
-                <td>{{ actor.id }}</td>
-                <td>{{ actor.firstname }}</td>
-                <td>{{ actor.lastname }}</td>
-                <td>{{ actor.birthday ? actor.birthday|date('Y-m-d') : '' }}</td>
-                <td>{{ actor.gender }}</td>
-                <td>
-                    <a href="{{ path('app_actor_show', {'id': actor.id}) }}">show</a>
-                    <a href="{{ path('app_actor_edit', {'id': actor.id}) }}">edit</a>
-                </td>
-            </tr>
-        {% else %}
-            <tr>
-                <td colspan="6">no records found</td>
-            </tr>
-        {% endfor %}
+            {% for actor in actors %}
+                <tr>
+                    <td>{{ actor.id }}</td>
+                    <td>{{ actor.firstname }}</td>
+                    <td>{{ actor.lastname }}</td>
+                    <td>{{ actor.birthday ? actor.birthday|date('Y-m-d') : '' }}</td>
+                    <td>{{ actor.gender }}</td>
+                    <td>
+                        <a href="{{ path('app_actor_show', {'id': actor.id}) }}">show</a>
+                        {% if is_granted('ROLE_ADMIN') or actor.owner == app.user %}
+                            <a href="{{ path('app_actor_edit', {'id': actor.id}) }}">edit</a>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="6">no records found</td>
+                </tr>
+            {% endfor %}
         </tbody>
     </table>
-
-    <a href="{{ path('app_actor_new') }}">Create new</a>
+    {% if is_granted('ROLE_USER') %}
+        <a href="{{ path('app_actor_new') }}">Create new</a>
+    {% endif %}
 {% endblock %}

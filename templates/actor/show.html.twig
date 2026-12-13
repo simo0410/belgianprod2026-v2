@@ -11,6 +11,8 @@
                 <td rowspan="6">
                     <img src="{{ asset('images/actors/' ~ actor.picture) }}" alt="{{ actor.firstname }} {{ actor.lastname }}" width="150">
                 </td>
+            </tr>
+            <tr>
                 <th>Id</th>
                 <td>{{ actor.id }}</td>
             </tr>
@@ -34,9 +36,9 @@
                 <th>Movies</th>
                 <td>
                     <ul>
-                    {% for movie in actor.movies %}
-                        <li><a href="{{ path('app_movie_show', {'id':movie.id}) }}">{{ movie.title }}</a></li>
-                    {% endfor %}
+                        {% for movie in actor.movies %}
+                            <li><a href="{{ path('app_movie_show', {'id': movie.id}) }}">{{ movie.title }}</a></li>
+                        {% endfor %}
                     </ul>
                 </td>
             </tr>
@@ -45,7 +47,10 @@
 
     <a href="{{ path('app_actor_index') }}">back to list</a>
 
-    <a href="{{ path('app_actor_edit', {'id': actor.id}) }}">edit</a>
+    {% if is_granted('ROLE_USER') %}
+        <a href="{{ path('app_actor_edit', {'id': actor.id}) }}">edit</a>
+    
 
-    {{ include('actor/_delete_form.html.twig') }}
+        {{ include('actor/_delete_form.html.twig') }}
+    {% endif %}
 {% endblock %}

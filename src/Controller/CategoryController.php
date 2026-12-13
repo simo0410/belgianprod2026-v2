@@ -37,9 +37,16 @@ final class CategoryController extends AbstractController
     #[Route('/category/{id}', name: 'app_category_delete', methods:['DELETE'], requirements:['id'=>'\d+'])]
     public function delete(EntityManagerInterface $em, Category $category): Response
     {
+        if($category->getMovies()->count() > 0) {
+            $this->addFlash('error', 'Impossible de supprimer : cette categorie contient ' . $category->getMovies()->count() . 'film(s).');
+
+            return $this->redirectToRoute('app_category_show', ['id'=> $category->getId()]);
+        }
         //Supprimer la catégorie
         $em->remove($category);
         $em->flush();
+
+        $this->addFlash('success', 'Categorie suupprimée !');
 
         return $this->redirectToRoute('app_category');
     }
@@ -54,6 +61,8 @@ final class CategoryController extends AbstractController
             //Modification
             $category = $form->getData();
             $em->flush();
+
+            $this->addFlash('success', 'Catégorie modifiée !');
 
             //Affichage de la page
             return $this->render('category/show.html.twig', [
@@ -81,6 +90,8 @@ final class CategoryController extends AbstractController
             //Insérer dans la base de données
             $em->persist($category);
             $em->flush();
+
+            $this->addFlash('success', 'Catégorie ajoutée !');
 
             //Redirection vers l'index
             return $this->redirectToRoute('app_category');

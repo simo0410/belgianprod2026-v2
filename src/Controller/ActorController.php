@@ -10,6 +10,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route('/actor')]
 final class ActorController extends AbstractController
@@ -22,7 +23,9 @@ final class ActorController extends AbstractController
         ]);
     }
 
+    //Méthode create
     #[Route('/new', name: 'app_actor_new', methods: ['GET', 'POST'])]
+    #[IsGranted('ROLE_USER')]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
         $actor = new Actor();
@@ -30,8 +33,15 @@ final class ActorController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+
+            /** @var \App\Entity\User $user */
+            $user = $this->getUser();
+            $actor->setOwner($user);
+
             $entityManager->persist($actor);
             $entityManager->flush();
+
+            $this->addFlash('success', 'Acteur ajouté !');
 
             return $this->redirectToRoute('app_actor_index', [], Response::HTTP_SEE_OTHER);
         }
@@ -42,6 +52,7 @@ final class ActorController extends AbstractController
         ]);
     }
 
+    //Méthode show
     #[Route('/{id}', name: 'app_actor_show', methods: ['GET'])]
     public function show(Actor $actor): Response
     {
@@ -50,9 +61,14 @@ final class ActorController extends AbstractController
         ]);
     }
 
+    //Méthode edit
     #[Route('/{id}/edit', name: 'app_actor_edit', methods: ['GET', 'POST'])]
+    #[IsGranted('ROLE_USER')]
     public function edit(Request $request, Actor $actor, EntityManagerInterface $entityManager): Response
     {
+        if(!$this->isGranted('ROLE_ADMIN') && $actor->getOwner() !== $this->getUser()) {
+            throw $this->createAccessDeniedException('Cet acteur ne vous appartient pas !');
+        }
         $form = $this->createForm(ActorType::class, $actor);
         $form->handleRequest($request);
 
@@ -70,12 +86,20 @@ final class ActorController extends AbstractController
         ]);
     }
 
+    //Méthode delete
     #[Route('/{id}', name: 'app_actor_delete', methods: ['POST'])]
+    #[IsGranted('ROLE_USER')]
     public function delete(Request $request, Actor $actor, EntityManagerInterface $entityManager): Response
     {
+        if(!$this->isGranted('ROLE_ADMIN') && $actor->getOwner() !== $this->getUser()) {
+            throw $this->createAccessDeniedException('Cet acteur ne vous appartient pas !');
+        }
+
         if ($this->isCsrfTokenValid('delete'.$actor->getId(), $request->getPayload()->getString('_token'))) {
             $entityManager->remove($actor);
             $entityManager->flush();
+
+            $this->addFlash('success', 'Acteur supprimé !');
         }
 
         return $this->redirectToRoute('app_actor_index', [], Response::HTTP_SEE_OTHER);

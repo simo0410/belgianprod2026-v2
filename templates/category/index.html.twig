@@ -3,23 +3,30 @@
 {% block title %}Liste des catégories{% endblock %}
 
 {% block stylesheets %}
-<style>
-h1 { color:purple; }
-</style>
+    <style>
+        h1 {
+            color: purple;
+        }
+    </style>
 {% endblock %}
 
 {% block body %}
-<div class="example-wrapper">
-    <h1>Liste des catégories</h1>
-
-    <ul>
-    {% for categorie in categories %}
-        <li><a href="{{ path('app_category_show', { 'id': categorie.id }) }}">{{ categorie }}</a></li>
+    {% for message in app.flashes('success') %}
+        {{ message }}
     {% endfor %}
-    </ul>
+    
+    <div class="example-wrapper">
+        <h1>Liste des catégories</h1>
 
-    <form action="{{ path('app_category_new') }}" method="get">
-        <button>Ajouter</button>
-    </form>
-</div>
+        <ul>
+            {% for categorie in categories %}
+                <li><a href="{{ path('app_category_show', { 'id': categorie.id }) }}">{{ categorie }}</a></li>
+            {% endfor %}
+        </ul>
+        {% if is_granted('ROLE_USER') %}
+            <form action="{{ path('app_category_new') }}" method="get">
+                <button>Ajouter</button>
+            </form>
+        {% endif %}
+    </div>
 {% endblock %}

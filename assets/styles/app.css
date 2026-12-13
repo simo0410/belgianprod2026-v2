@@ -1,3 +1,28 @@
 body {
     background-color: skyblue;
 }
+
+table {
+    border-collapse: collapse;
+}
+
+table th,
+table td {
+    border: 1px solid #ccc ;
+    padding: 0.5em 1em;
+}
+
+table thead th {
+    background-color: #f2f2f2;
+}
+
+.account-links {
+    margin-top: 1em;
+    font-size: 0.85em;
+    letter-spacing: 0.05em;
+}
+
+.account-links a {
+    margin: 0 0.3em;
+}
+

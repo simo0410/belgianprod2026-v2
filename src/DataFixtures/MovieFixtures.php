@@ -62,6 +62,22 @@ class MovieFixtures extends Fixture implements DependentFixtureInterface
                 "category" => "action",
                 "poster" => "hope.jpg",
             ],
+            [
+                "title" => "Forrest Gump",
+                "description" => "Un homme simple d'esprit qui traverse sans le vouloir les grands événements de l'histoire ",
+                "actors" => [
+                    [
+                        "firstname" => "Tom",
+                        "lastname" => "Hanks",
+                    ],
+                    [
+                         "firstname" => "Robin",
+                        "lastname" => "Wright",
+                    ],
+                ],
+                "category" => "drame",
+                "poster" => "forrest_gump.jpg",
+            ],
         ];
         
         foreach($data as $row) {

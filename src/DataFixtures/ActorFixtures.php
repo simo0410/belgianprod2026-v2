@@ -54,6 +54,20 @@ class ActorFixtures extends Fixture
                 "gender" => "h",
                 "picture" => "Jo_In-sung.jpg",
             ],
+            [
+                "firstname" => "Tom",
+                "lastname" => "Hanks",
+                "birthday" => "09/07/1956",
+                "gender" => "h",
+                "picture" => "tom_hanks.jpg",
+            ],
+            [
+                "firstname" => "Robin",
+                "lastname" => "Wright",
+                "birthday" => "08/04/1966",
+                "gender" => "f",
+                "picture" => "robin_wright.jpg",
+            ],
         ];
 
         foreach($data as $row) {
