@@ -9,6 +9,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 final class CategoryController extends AbstractController
 {
@@ -25,7 +26,7 @@ final class CategoryController extends AbstractController
             'categories' => $categories,
         ]);
     }
-
+    //Méthode show
     #[Route('/category/{id}', name: 'app_category_show', methods:['GET','HEAD'], requirements:['id'=>'\d+'])]
     public function show(Category $category): Response
     {
@@ -34,7 +35,9 @@ final class CategoryController extends AbstractController
         ]);
     }
 
+    //Méthode delete
     #[Route('/category/{id}', name: 'app_category_delete', methods:['DELETE'], requirements:['id'=>'\d+'])]
+    #[IsGranted('ROLE_ADMIN')]
     public function delete(EntityManagerInterface $em, Category $category): Response
     {
         if($category->getMovies()->count() > 0) {
@@ -51,7 +54,9 @@ final class CategoryController extends AbstractController
         return $this->redirectToRoute('app_category');
     }
 
+    //Méthode edit
     #[Route('/category/{id}', name: 'app_category_edit', methods:['POST','PUT','PATCH'], requirements:['id'=>'\d+'])]
+    #[IsGranted('ROLE_ADMIN')]
     public function edit(EntityManagerInterface $em, Category $category, Request $request): Response
     {
         $form = $this->createForm(CategoryType::class, $category);
@@ -76,7 +81,9 @@ final class CategoryController extends AbstractController
         ]);
     }
 
+    //Méthode new
     #[Route('/category/new', name: 'app_category_new', methods:['GET','POST'])]
+    #[IsGranted('ROLE_ADMIN')]
     public function new(EntityManagerInterface $em, Request $request): Response
     {
         //

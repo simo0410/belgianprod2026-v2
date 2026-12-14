@@ -19,11 +19,11 @@ class MovieType extends AbstractType
             ->add('description')
             ->add('category', EntityType::class, [
                 'class' => Category::class,
-                'choice_label' => 'id',
+                'choice_label' => 'name',
             ])
             ->add('actors', EntityType::class, [
                 'class' => Actor::class,
-                'choice_label' => 'id',
+                /* 'choice_label' => 'id', */
                 'multiple' => true,
             ])
         ;
